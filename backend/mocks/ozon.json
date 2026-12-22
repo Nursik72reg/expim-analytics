@@ -1,0 +1,19 @@
+{
+  "result": {
+    "total": 2,
+    "postings": [
+      {
+        "posting_number": "OZ-0001",
+        "in_process_at": "2026-12-05T10:15:00Z",
+        "products": [{ "offer_id": "OZ-A-001", "quantity": 2, "price": "1500.00" }],
+        "financial_data": { "commission_amount": 300, "delivery_amount": 100, "advertising_amount": 150 }
+      },
+      {
+        "posting_number": "OZ-0002",
+        "in_process_at": "2026-12-07T09:40:00Z",
+        "products": [{ "offer_id": "OZ-B-001", "quantity": 2, "price": "1200.00" }],
+        "financial_data": { "commission_amount": 240, "delivery_amount": 120, "advertising_amount": 80 }
+      }
+    ]
+  }
+}

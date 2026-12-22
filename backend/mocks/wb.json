@@ -1,0 +1,12 @@
+[
+  {
+    "srid": "WB-0001",
+    "date": "2026-12-06T12:30:00",
+    "nmId": 10001,
+    "quantity": 1,
+    "retail_price": 1500,
+    "ppvz_sales_commission": 150,
+    "delivery_rub": 50,
+    "adv_rub": 100
+  }
+]
