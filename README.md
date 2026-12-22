@@ -7,6 +7,13 @@
 - **docs/** — [архитектура и структура БД](docs/architecture.md), [schema.sql](docs/schema.sql), [report.sql](docs/report.sql), [ответы на задание 3](docs/answers.md).
 - **[AGENTS.md](AGENTS.md)** — правила проекта для ИИ-агентов и разработчиков.
 
+## Рабочая версия
+
+- Дашборд: https://expim-fifo-analytics.onrender.com
+- API: https://expim-fifo-analytics-api.onrender.com (например, [/report](https://expim-fifo-analytics-api.onrender.com/report))
+
+Размещено на бесплатном тарифе Render ([render.yaml](render.yaml)). Бэкенд засыпает без запросов: первое открытие после простоя занимает около минуты, до этого дашборд показывает «Сервер недоступен» — нужно подождать и обновить страницу. База не сохраняется между перезапусками и создаётся заново с данными задания; до перезапуска добавленные операции видны всем, у кого есть ссылка.
+
 ## Запуск
 
 ### Одной командой (Docker)
