@@ -1,0 +1,27 @@
+# Развёртывание на Render: https://render.com/docs/blueprint-spec
+# Бэкенд на бесплатном тарифе засыпает без запросов, а диск не сохраняется:
+# после перезапуска база создаётся заново с данными задания.
+services:
+  - type: web
+    name: expim-fifo-analytics-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /health/consistency
+    envVars:
+      - key: PORT
+        value: 10000
+
+  - type: web
+    name: expim-fifo-analytics
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      # Адрес бэкенда вшивается в сборку. Если Render выдал сервису другой адрес,
+      # значение меняется в настройках сайта, после чего нужна пересборка.
+      - key: VITE_API_URL
+        value: https://expim-fifo-analytics-api.onrender.com
