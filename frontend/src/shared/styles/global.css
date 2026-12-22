@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: #e3e5ea;
+  --text: #191919;
+  --text-2: #666666;
+  --accent: #1f5fbf;
+  --accent-bg: #eaf1fc;
+  --critical: #c52a2b;
+  --critical-bg: #fdeeee;
+  --warning-bg: #fff5d9;
+  --warning-border: #e6c35a;
+  --good: #0a7a1d;
+  /* категориальные цвета диаграмм — фиксированный порядок */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 2px;
+}
+.card .hint {
+  color: var(--text-2);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+/* Общие стили приложения: токены, базовые элементы и повторяющиеся блоки.
+   Стили одного компонента лежат рядом с ним в styles.module.css. */
+
+/* таблицы */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-2);
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+th.num,
+td.num {
+  text-align: right;
+}
+/* вложенная строка: разбивка под строкой товара или площадки */
+td.indent {
+  padding-left: 26px;
+}
+tr.clickable {
+  cursor: pointer;
+}
+tr.clickable:hover td {
+  background: var(--accent-bg);
+}
+tfoot td {
+  font-weight: 650;
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+.muted {
+  color: var(--text-2);
+}
+.neg {
+  color: var(--critical);
+}
+.strong {
+  font-weight: 650;
+}
+.empty {
+  color: var(--text-2);
+  padding: 20px 0;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #eef0f3;
+  color: var(--text-2);
+}
+.badge.warn {
+  background: var(--warning-bg);
+  color: #6b4e00;
+}
+.badge.ok {
+  background: #e6f5e9;
+  color: var(--good);
+}
+.badge.bad {
+  background: var(--critical-bg);
+  color: var(--critical);
+}
+
+/* кнопки и поля */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: #b9bdc6;
+}
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.primary:hover {
+  background: #1a52a6;
+}
+.btn.small {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.btn.active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+.form {
+  display: grid;
+  gap: 12px;
+}
+.form .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.form .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.alert {
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  border: 1px solid;
+}
+.alert.warn {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+.alert.error {
+  background: var(--critical-bg);
+  border-color: #efb4b4;
+  color: #7c1a1b;
+}
+.alert.info {
+  background: var(--accent-bg);
+  border-color: #bcd3f5;
+}
+
+.section {
+  margin-top: 20px;
+}
+.section > h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.calc {
+  display: grid;
+  gap: 6px;
+}
+.calc .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.calc .line.total {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  font-weight: 650;
+}
+.skeleton {
+  color: var(--text-2);
+  padding: 48px 0;
+  text-align: center;
+}

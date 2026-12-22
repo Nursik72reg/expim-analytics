@@ -1,0 +1,57 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  background: rgba(20, 24, 32, 0.38);
+}
+
+.drawer {
+  width: min(780px, 100%);
+  height: 100%;
+  margin-left: auto;
+  padding: 20px 24px 40px;
+  overflow-y: auto;
+  background: var(--surface);
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+}
+
+/* таблица в панели прижата к её краям; вложенные строки сохраняют отступ */
+.drawer :global(th:first-child),
+.drawer :global(td:first-child:not(.indent)) {
+  padding-left: 0;
+}
+
+.drawer :global(th:last-child),
+.drawer :global(td:last-child) {
+  padding-right: 0;
+}
+
+.modal {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 20px 24px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.2);
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.subtitle {
+  color: var(--text-2);
+  font-size: 13px;
+}

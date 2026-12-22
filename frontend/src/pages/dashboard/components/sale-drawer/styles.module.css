@@ -1,0 +1,9 @@
+/* шаги расчёта идут с равным интервалом, начиная с первого */
+.body {
+  display: grid;
+  gap: 20px;
+}
+
+.body > :global(.section) {
+  margin-top: 0;
+}

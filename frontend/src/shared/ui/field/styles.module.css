@@ -1,0 +1,20 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.error {
+  color: var(--critical);
+  font-size: 12px;
+}
+
+.invalid :global(input),
+.invalid :global(select) {
+  border-color: var(--critical);
+}

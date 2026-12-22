@@ -1,0 +1,64 @@
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  margin: 4px 0 12px;
+}
+
+/* ширина сегмента задаётся данными: flex-grow равен сумме */
+.segment {
+  flex-basis: 0;
+  min-width: 2px;
+}
+
+.segment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.segment:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* цвет закреплён за статьёй, а не за её местом в ряду */
+.cogs {
+  background: var(--series-1);
+}
+
+.expenses {
+  background: var(--series-2);
+}
+
+.profit {
+  background: var(--series-3);
+}
+
+.legend {
+  display: grid;
+  gap: 6px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 12px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.share {
+  min-width: 56px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.amount {
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
